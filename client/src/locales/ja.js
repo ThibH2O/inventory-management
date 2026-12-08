@@ -6,8 +6,28 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '補充発注',
     companyName: '触媒コンポーネンツ',
-    subtitle: '在庫管理システム'
+    subtitle: '在庫管理システム',
+    reports: 'レポート',
+    groups: {
+      operations: '業務',
+      insights: '分析'
+    }
+  },
+
+  // App shell (sidebar, top bar)
+  shell: {
+    sidebar: 'サイドバー',
+    mainNavigation: 'メインナビゲーション',
+    switchToDark: 'ダークテーマに切り替え',
+    switchToLight: 'ライトテーマに切り替え',
+    skipToContent: 'メインコンテンツへスキップ'
+  },
+
+  // Reports
+  reports: {
+    title: 'パフォーマンスレポート'
   },
 
   // Dashboard
@@ -112,6 +132,14 @@ export default {
     onTimeDelivery: '定時配達',
     itemsCount: '{count}件',
     quantity: '数量',
+    submitted: {
+      title: '発注済みの注文',
+      empty: '発注済みの補充注文はまだありません。',
+      loadError: '発注済みの補充注文の読み込みに失敗しました。',
+      itemsCount: '{count}件',
+      leadTime: 'リードタイム',
+      days: '{count}日'
+    },
     table: {
       orderNumber: '注文番号',
       orderId: '注文ID',
@@ -188,6 +216,40 @@ export default {
     }
   },
 
+  // Restocking
+  restocking: {
+    title: '補充発注',
+    description: '予算に応じた購入推奨を確認し、補充注文を発注します',
+    budget: '予算',
+    budgetLabel: '補充予算',
+    stats: {
+      budget: '予算',
+      recommendedTotal: '推奨合計額',
+      remaining: '残りの予算',
+      itemCount: '発注品目数'
+    },
+    recommendations: '推奨内容',
+    empty: 'この予算では補充できる品目がありません。予算を増やすと推奨内容が表示されます。',
+    loadError: '推奨内容の読み込みに失敗しました。',
+    table: {
+      sku: 'SKU',
+      item: '品目',
+      trend: 'トレンド',
+      currentStock: '現在の在庫',
+      forecast: '予測需要',
+      shortfall: '不足数',
+      recommendedQty: '推奨数量',
+      unitCost: '単価',
+      lineCost: '小計',
+      leadTime: 'リードタイム（日）'
+    },
+    placeOrder: '発注する',
+    placing: '発注中...',
+    orderFailed: '発注に失敗しました。',
+    orderSuccess: '注文 {orderNumber} を発注しました。配達予定日: {date}',
+    viewOrders: '注文を表示'
+  },
+
   // Filters
   filters: {
     timePeriod: '期間',
@@ -203,6 +265,7 @@ export default {
     delivered: '配達済み',
     shipped: '出荷済み',
     processing: '処理中',
+    submitted: '発注済み',
     backordered: 'バックオーダー',
     inStock: '在庫あり',
     lowStock: '在庫僅少',
