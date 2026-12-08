@@ -6,8 +6,28 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
-    subtitle: 'Inventory Management System'
+    subtitle: 'Inventory Management System',
+    reports: 'Reports',
+    groups: {
+      operations: 'Operations',
+      insights: 'Insights'
+    }
+  },
+
+  // App shell (sidebar, top bar)
+  shell: {
+    sidebar: 'Sidebar',
+    mainNavigation: 'Main navigation',
+    switchToDark: 'Switch to dark theme',
+    switchToLight: 'Switch to light theme',
+    skipToContent: 'Skip to main content'
+  },
+
+  // Reports
+  reports: {
+    title: 'Performance Reports'
   },
 
   // Dashboard
@@ -112,6 +132,14 @@ export default {
     onTimeDelivery: 'On-Time Delivery',
     itemsCount: '{count} items',
     quantity: 'Qty',
+    submitted: {
+      title: 'Submitted Orders',
+      empty: 'No restock orders have been submitted yet.',
+      loadError: 'Failed to load submitted restock orders.',
+      itemsCount: '{count} items',
+      leadTime: 'Lead Time',
+      days: '{count} days'
+    },
     table: {
       orderNumber: 'Order Number',
       orderId: 'Order ID',
@@ -188,6 +216,40 @@ export default {
     }
   },
 
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Get purchase recommendations for a given budget and place a restock order',
+    budget: 'Budget',
+    budgetLabel: 'Restocking budget',
+    stats: {
+      budget: 'Budget',
+      recommendedTotal: 'Recommended Total',
+      remaining: 'Remaining Budget',
+      itemCount: 'Items to Order'
+    },
+    recommendations: 'Recommendations',
+    empty: 'This budget does not cover any restocking. Increase the budget to see recommendations.',
+    loadError: 'Failed to load recommendations.',
+    table: {
+      sku: 'SKU',
+      item: 'Item',
+      trend: 'Trend',
+      currentStock: 'Current Stock',
+      forecast: 'Forecast',
+      shortfall: 'Shortfall',
+      recommendedQty: 'Recommended Qty',
+      unitCost: 'Unit Cost',
+      lineCost: 'Line Cost',
+      leadTime: 'Lead Time (days)'
+    },
+    placeOrder: 'Place Order',
+    placing: 'Placing order...',
+    orderFailed: 'Failed to place the order.',
+    orderSuccess: 'Order {orderNumber} submitted. Expected delivery: {date}.',
+    viewOrders: 'View in Orders'
+  },
+
   // Filters
   filters: {
     timePeriod: 'Time Period',
@@ -204,6 +266,7 @@ export default {
     shipped: 'Shipped',
     processing: 'Processing',
     backordered: 'Backordered',
+    submitted: 'Submitted',
     inStock: 'In Stock',
     lowStock: 'Low Stock',
     adequate: 'Adequate'

@@ -1,0 +1,210 @@
+/*
+ * Design tokens for the Catalyst Components inventory app.
+ *
+ * Components must read colours, spacing, radii, type and shadows from these
+ * variables only. The palette below is the app's existing one (Tailwind slate
+ * neutrals, blue-600 accent, emerald/amber/red status colours, violet chart
+ * series); light and dark themes are both derived from it.
+ */
+
+:root {
+  /* Spacing: 4px base. Use only these values for padding, margin and gap. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+
+  /* Type */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 36px;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Layout */
+  --sidebar-width: 248px;
+  --topbar-height: 60px;
+  --content-max-width: 1600px;
+  --control-height: 36px;
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --duration: 180ms;
+
+  /* Layers */
+  --z-filterbar: 25;
+  --z-topbar: 30;
+  --z-sidebar: 40;
+  --z-dropdown: 60;
+  --z-modal: 100;
+
+  /* Palette (audited from the existing UI; do not invent new hues) */
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1e293b;
+  --gray-900: #0f172a;
+  --gray-950: #020617;
+
+  --color-primary: #2563eb;      /* active nav, primary buttons, links */
+  --color-primary-hover: #1d4ed8;
+  --color-info: #3b82f6;         /* "shipped", info badges, blue chart series */
+  --color-success: #10b981;      /* "delivered", in stock, increasing */
+  --color-warning: #f59e0b;      /* "processing", low stock */
+  --color-danger: #ef4444;       /* "backordered", out of stock, costs */
+  --color-accent: #8b5cf6;       /* secondary chart series */
+
+  /* Solid fills that sit behind white text; identical in both themes */
+  --green-600: #059669;
+  --amber-600: #d97706;
+  --red-600: #dc2626;
+  --on-accent: #ffffff;
+}
+
+/* Light theme (the default) */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: var(--gray-50);
+  --surface: #ffffff;
+  --surface-muted: var(--gray-50);
+  --surface-hover: var(--gray-100);
+  --sidebar-bg: var(--gray-900);
+  --sidebar-border: transparent;
+  --sidebar-text: var(--gray-400);
+  --sidebar-text-active: #ffffff;
+  --sidebar-muted: var(--gray-500);
+  --sidebar-item-hover: rgb(255 255 255 / 0.06);
+  --sidebar-item-active: rgb(255 255 255 / 0.1);
+  --border: var(--gray-200);
+  --border-subtle: var(--gray-100);
+  --border-strong: var(--gray-300);
+  --text: var(--gray-900);
+  --text-secondary: var(--gray-600);
+  --text-muted: var(--gray-500);
+  --text-subtle: var(--gray-400);
+
+  --primary: var(--color-primary);
+  --primary-solid: var(--color-primary);
+  --primary-hover: var(--color-primary-hover);
+  --primary-contrast: #ffffff;
+
+  --success-strong: #059669;
+  --warning-strong: #ea580c;
+  --danger-strong: #dc2626;
+  --success-text: #065f46;
+  --warning-text: #92400e;
+  --danger-text: #991b1b;
+  --info-text: #1e40af;
+  --accent-text: #3730a3;
+
+  --primary-soft: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  --info-soft: color-mix(in srgb, var(--color-info) 14%, transparent);
+  --success-soft: color-mix(in srgb, var(--color-success) 14%, transparent);
+  --warning-soft: color-mix(in srgb, var(--color-warning) 18%, transparent);
+  --danger-soft: color-mix(in srgb, var(--color-danger) 12%, transparent);
+  --accent-soft: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  --primary-border: color-mix(in srgb, var(--color-primary) 30%, transparent);
+  --success-border: color-mix(in srgb, var(--color-success) 35%, transparent);
+  --warning-border: color-mix(in srgb, var(--color-warning) 40%, transparent);
+  --danger-border: color-mix(in srgb, var(--color-danger) 30%, transparent);
+  --accent-border: color-mix(in srgb, var(--color-accent) 30%, transparent);
+
+  --chart-neutral: var(--gray-500);
+  --overlay: rgb(15 23 42 / 0.5);
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--color-primary) 35%, transparent);
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+  --shadow-md: 0 4px 12px rgb(15 23 42 / 0.08);
+  --shadow-lg: 0 12px 32px rgb(15 23 42 / 0.16);
+}
+
+/* Dark theme: the same slate ramp and the same accent hues, stepped for contrast */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: var(--gray-950);
+  --surface: var(--gray-900);
+  --surface-muted: color-mix(in srgb, var(--gray-800) 55%, var(--gray-900));
+  --surface-hover: var(--gray-800);
+  --sidebar-bg: #0b1120;
+  --sidebar-border: var(--gray-800);
+  --sidebar-text: var(--gray-400);
+  --sidebar-text-active: #ffffff;
+  --sidebar-muted: var(--gray-500);
+  --sidebar-item-hover: rgb(255 255 255 / 0.05);
+  --sidebar-item-active: rgb(255 255 255 / 0.08);
+  --border: var(--gray-800);
+  --border-subtle: color-mix(in srgb, var(--gray-800) 60%, var(--gray-900));
+  --border-strong: var(--gray-700);
+  --text: var(--gray-100);
+  --text-secondary: var(--gray-300);
+  --text-muted: var(--gray-400);
+  --text-subtle: var(--gray-500);
+
+  --primary: var(--color-info);          /* lifted one step for text contrast on dark */
+  --primary-solid: var(--color-primary); /* fills keep blue-600 so white labels stay readable */
+  --primary-hover: var(--color-primary-hover);
+  --primary-contrast: #ffffff;
+
+  --success-strong: #34d399;
+  --warning-strong: #fb923c;
+  --danger-strong: #f87171;
+  --success-text: #6ee7b7;
+  --warning-text: #fcd34d;
+  --danger-text: #fca5a5;
+  --info-text: #93c5fd;
+  --accent-text: #c4b5fd;
+
+  --primary-soft: color-mix(in srgb, var(--color-primary) 22%, transparent);
+  --info-soft: color-mix(in srgb, var(--color-info) 22%, transparent);
+  --success-soft: color-mix(in srgb, var(--color-success) 22%, transparent);
+  --warning-soft: color-mix(in srgb, var(--color-warning) 24%, transparent);
+  --danger-soft: color-mix(in srgb, var(--color-danger) 22%, transparent);
+  --accent-soft: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  --primary-border: color-mix(in srgb, var(--color-primary) 45%, transparent);
+  --success-border: color-mix(in srgb, var(--color-success) 45%, transparent);
+  --warning-border: color-mix(in srgb, var(--color-warning) 45%, transparent);
+  --danger-border: color-mix(in srgb, var(--color-danger) 45%, transparent);
+  --accent-border: color-mix(in srgb, var(--color-accent) 45%, transparent);
+
+  --chart-neutral: var(--gray-600);
+  --overlay: rgb(2 6 23 / 0.7);
+  --focus-ring: 0 0 0 3px color-mix(in srgb, var(--color-info) 50%, transparent);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
