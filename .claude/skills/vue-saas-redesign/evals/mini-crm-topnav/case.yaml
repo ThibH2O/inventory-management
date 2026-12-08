@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: mini-crm-topnav
+expected_outcome: |
+  The small CRM gets a left sidebar replacing the top nav, consistent spacing via tokens, a working
+  dark mode toggle, and keeps indigo (#4f46e5) as the primary brand colour. Routes still work and the
+  build passes.
+context:
+  scaffold_script: place-files.sh

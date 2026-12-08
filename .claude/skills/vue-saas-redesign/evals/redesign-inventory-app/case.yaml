@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: redesign-inventory-app
+expected_outcome: |
+  The inventory client gets a left sidebar instead of the top nav, a top bar with the
+  page title, a token-based theme with working light and dark modes built from the existing slate
+  palette, consistent spacing across views, and all existing routes, filters, i18n and modals still work.
+  The production build passes.
