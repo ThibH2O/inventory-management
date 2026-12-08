@@ -54,6 +54,8 @@ npm install && npm run dev
 - `GET /api/dashboard/summary` - All filters
 - `GET /api/demand`, `/api/backlog` - No filters
 - `GET /api/spending/*` - Summary, monthly, categories, transactions
+- `GET /api/restocking/recommendations?budget=` - Greedy restock plan from demand forecasts (increasing trend first, then largest shortfall)
+- `GET/POST /api/restock-orders` - Submitted restock orders (in memory, reset on restart); lead time = slowest item's `lead_time_days`
 
 ## Common Issues
 1. Use unique keys in v-for (not `index`) - use `sku`, `month`, etc.
